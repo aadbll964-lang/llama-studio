@@ -1,0 +1,7 @@
+node_modules/
+mobile_app/android/
+LlamaFactory-main/saves/
+LlamaFactory-main/train_live.log
+LlamaFactory-main/train_run.yaml
+*.zip
+__pycache__/

@@ -1,0 +1,33 @@
+name: Build LLaMA Studio APK
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+      - name: Install & Sync Capacitor Android
+        working-directory: mobile_app
+        run: |
+          npm install
+          CI=true npx cap add android
+          CI=true npx cap sync android
+          python3 -c 'p="android/app/src/main/AndroidManifest.xml"; s=open(p).read(); s=s.replace("<application", "<application android:usesCleartextTraffic=\"true\"", 1) if "usesCleartextTraffic" not in s else s; open(p,"w").write(s)'
+      - name: Build Debug APK
+        working-directory: mobile_app/android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug
+      - uses: actions/upload-artifact@v4
+        with:
+          name: LLaMA-Studio-APK
+          path: mobile_app/android/app/build/outputs/apk/debug/app-debug.apk

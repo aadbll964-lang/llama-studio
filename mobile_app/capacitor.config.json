@@ -1,0 +1,9 @@
+{
+  "appId": "com.abdallah.llamastudio",
+  "appName": "LLaMA Studio",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "http",
+    "cleartext": true
+  }
+}
