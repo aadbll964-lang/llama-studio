@@ -2,266 +2,301 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>LLaMA Studio</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>LLaMA Studio v2 Mobile</title>
 <style>
-:root{--bg:#0b0f17;--card:#141b29;--inp:#0f1520;--bdr:#243047;--txt:#eef2ff;--mut:#94a3b8;--pri:#3b82f6;--ok:#10b981;--err:#ef4444;--wrn:#f59e0b}
-*{box-sizing:border-box;font-family:system-ui,-apple-system,sans-serif}
-body{margin:0;background:var(--bg);color:var(--txt);padding-bottom:76px}
-header{position:sticky;top:0;z-index:10;background:rgba(11,15,23,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--bdr);padding:12px 14px;display:flex;justify-content:space-between;align-items:center}
-h1{margin:0;font-size:17px}
-.badge{font-size:12px;padding:4px 10px;border-radius:99px;background:#1e293b;color:var(--mut)}
-.badge.ok{background:rgba(16,185,129,.18);color:var(--ok)}
-.badge.run{background:rgba(245,158,11,.2);color:var(--wrn)}
-main{padding:12px;max-width:720px;margin:auto}
-.tab{display:none}.tab.active{display:block}
-.card{background:var(--card);border:1px solid var(--bdr);border-radius:14px;padding:14px;margin-bottom:12px}
-label{display:block;font-size:12px;color:var(--mut);margin:8px 0 4px}
-input,textarea,select{width:100%;background:var(--inp);color:var(--txt);border:1px solid var(--bdr);border-radius:10px;padding:10px;font-size:14px;outline:none}
-input:focus,textarea:focus,select:focus{border-color:var(--pri)}
-textarea{min-height:82px;resize:vertical}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-button{border:0;border-radius:10px;padding:11px 14px;font-size:14px;font-weight:700;cursor:pointer;color:#fff;background:var(--pri);width:100%;margin-top:8px}
-button.ok{background:var(--ok)}button.err{background:var(--err)}button.sec{background:#1e293b;color:var(--txt)}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
-.chip{width:auto;margin:0;padding:6px 10px;font-size:12px;background:#1e293b;border:1px solid var(--bdr)}
-.bar{height:10px;background:#0f1520;border-radius:99px;overflow:hidden;margin-top:6px;border:1px solid var(--bdr)}
-.bar>div{height:100%;background:linear-gradient(90deg,var(--pri),var(--ok));width:0%;transition:width .3s}
-.item{background:var(--inp);border:1px solid var(--bdr);border-radius:10px;padding:10px;margin-top:8px}
-.item small{color:var(--mut);display:block;margin-bottom:4px}
-.item pre{margin:4px 0;white-space:pre-wrap;word-break:break-word;font-size:12px;color:#cbd5e1}
-#logs{background:#05070c;border:1px solid var(--bdr);border-radius:10px;padding:10px;min-height:240px;max-height:52vh;overflow:auto;direction:ltr;text-align:left;font-family:monospace;font-size:11px;color:#a7f3d0;white-space:pre-wrap;word-break:break-word}
-nav{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--bdr);display:grid;grid-template-columns:repeat(4,1fr);padding:6px}
-nav button{margin:0;background:transparent;color:var(--mut);font-size:12px;padding:8px 4px;border-radius:8px}
-nav button.active{background:rgba(59,130,246,.16);color:#93c5fd}
-#toast{position:fixed;top:62px;left:12px;right:12px;max-width:680px;margin:auto;padding:10px 14px;border-radius:10px;font-size:13px;display:none;z-index:20}
+  :root{--bg:#0b1020;--card:#131b31;--line:#243152;--accent:#3b82f6;--ok:#10b981;--err:#ef4444;--txt:#e5e7eb;--muted:#9ca3af}
+  *{box-sizing:border-box;font-family:system-ui,-apple-system,sans-serif}
+  body{margin:0;background:var(--bg);color:var(--txt);padding-bottom:74px}
+  header{position:sticky;top:0;z-index:10;background:rgba(11,16,32,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:12px 16px;display:flex;justify-content:space-between;align-items:center}
+  header h1{margin:0;font-size:18px}
+  .badge{font-size:12px;padding:4px 10px;border-radius:999px;background:#1f2937;color:var(--muted)}
+  .badge.on{background:rgba(16,185,129,.18);color:var(--ok)}
+  main{padding:14px;max-width:720px;margin:auto}
+  .tab{display:none}.tab.active{display:block}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+  label{display:block;font-size:13px;color:var(--muted);margin:8px 0 4px}
+  input,textarea,select{width:100%;background:#0d1427;color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:10px;font-size:14px}
+  textarea{min-height:76px;resize:vertical}
+  .btn{width:100%;padding:11px;border:0;border-radius:10px;background:var(--accent);color:#fff;font-weight:600;font-size:14px;margin-top:10px;cursor:pointer}
+  .btn.sec{background:#1f2937;color:var(--txt)}
+  .btn.err{background:var(--err)}
+  .btn.ok{background:var(--ok)}
+  .row{display:flex;gap:8px;flex-wrap:wrap}
+  .row>*{flex:1;min-width:100px}
+  .chip{padding:7px 10px;border-radius:9px;background:#1b2542;border:1px solid var(--line);color:var(--txt);font-size:12px;cursor:pointer;text-align:center}
+  .bar{height:8px;background:#0d1427;border-radius:99px;overflow:hidden;margin-top:6px}
+  .bar>div{height:100%;background:var(--ok);width:0%}
+  .item{border:1px solid var(--line);border-radius:10px;padding:10px;margin-top:8px;background:#0d1427;font-size:13px}
+  .chat-box{height:52vh;overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding:6px 0}
+  .msg{max-width:88%;padding:10px 12px;border-radius:12px;font-size:14px;white-space:pre-wrap;line-height:1.5}
+  .msg.u{align-self:flex-start;background:var(--accent);color:#fff}
+  .msg.a{align-self:flex-end;background:#1b2542;color:var(--txt)}
+  pre{background:#070b16;border:1px solid var(--line);border-radius:10px;padding:10px;font-size:12px;overflow:auto;max-height:42vh;direction:ltr;text-align:left;white-space:pre-wrap}
+  nav{position:fixed;bottom:0;left:0;right:0;background:#0e1529;border-top:1px solid var(--line);display:flex}
+  nav button{flex:1;background:none;border:0;color:var(--muted);padding:12px 4px;font-size:12px;cursor:pointer}
+  nav button.active{color:#fff;background:#192544;font-weight:700}
 </style>
 </head>
 <body>
 <header>
-  <h1>LLaMA Studio</h1>
+  <h1>LLaMA Studio <span style="font-size:12px;color:#10b981">CPU v2.0</span></h1>
   <span id="statusBadge" class="badge">غير متصل</span>
 </header>
-<div id="toast"></div>
 
 <main>
+  <!-- 1. الاتصال -->
   <section id="t-conn" class="tab active">
     <div class="card">
-      <label>رابط سيرفر التدريب (Colab / RunPod / كمبيوتر)</label>
-      <input id="srvUrl" dir="ltr" placeholder="https://xxxx.trycloudflare.com">
-      <label>مفتاح الحماية (STUDIO_API_TOKEN - اختياري)</label>
-      <input id="srvKey" dir="ltr" type="password" placeholder="اتركه فارغاً إذا لم تضبط مفتاحاً">
-      <button onclick="saveAndCheck()">حفظ واختبار الاتصال</button>
+      <label>السيرفرات المحفوظة</label>
+      <div id="profiles" class="row" style="margin-bottom:8px"></div>
+      <label>رابط السيرفر</label>
+      <input id="apiUrl" placeholder="http://127.0.0.1:8000">
+      <label>مفتاح الحماية (اختياري)</label>
+      <input id="apiToken" placeholder="اتركه فارغاً إذا لم تضبط مفتاحاً">
+      <div class="row">
+        <button class="btn" onclick="saveAndTest()">حفظ واختبار الاتصال</button>
+        <button class="btn sec" onclick="saveProfile()">حفظ في القائمة</button>
+      </div>
     </div>
     <div class="card">
-      <div><strong>كارت الشاشة:</strong> <span id="gpuName">—</span></div>
-      <div style="margin-top:6px;font-size:13px;color:var(--mut)">الذاكرة (VRAM): <span id="gpuMem">0 / 0 MiB</span></div>
-      <div class="bar"><div id="gpuBar"></div></div>
-      <div style="margin-top:10px;font-size:13px;color:var(--mut)">عدد الأمثلة في الداتا: <strong id="dsCount" style="color:var(--txt)">0</strong></div>
+      <div>المعالج: <b id="devName">—</b></div>
+      <div style="font-size:13px;color:var(--muted);margin-top:4px">الرام (RAM): <span id="ramTxt">0 / 0 MB</span></div>
+      <div class="bar"><div id="ramBar"></div></div>
+      <div style="margin-top:10px">عدد الأمثلة في الداتا: <b id="dsCount">0</b></div>
     </div>
   </section>
 
-  <section id="t-data" class="tab">
-    <div class="card">
-      <label>سؤال المستخدم (Prompt)</label>
-      <textarea id="exUser" placeholder="اكتب السؤال هنا..."></textarea>
-      <label>الإجابة المثالية (Assistant)</label>
-      <textarea id="exAsst" placeholder="اكتب الإجابة أو الكود هنا..."></textarea>
-      <button class="ok" onclick="addExample()">إضافة للداتا وحفظ تلقائي</button>
+  <!-- 2. الدردشة -->
+  <section id="t-chat" class="tab">
+    <div class="card" style="padding:10px">
+      <div class="row">
+        <input id="ollamaUrl" value="http://127.0.0.1:11434" placeholder="رابط Ollama">
+        <input id="ollamaModel" value="qwen2.5:3b" placeholder="اسم النموذج">
+      </div>
     </div>
     <div class="card">
-      <div style="display:flex;justify-content:space-between;align-items:center">
-        <strong>أمثلة الداتا (<span id="dsCount2">0</span>)</strong>
-        <button class="sec" style="width:auto;margin:0;padding:6px 12px" onclick="loadDataset()">تحديث</button>
+      <div id="chatBox" class="chat-box">
+        <div class="msg a">أهلاً بك في الدردشة المحلية (CPU Mode). اكتب سؤالك أو استخدم المايك أو أرفق ملف كود.</div>
       </div>
+      <div class="row" style="margin-top:8px">
+        <button class="chip" onclick="startVoice()">🎙️ صوت</button>
+        <label class="chip" style="margin:0">📎 ملف<input type="file" id="fileIn" hidden onchange="attachFile(event)"></label>
+        <button class="chip" onclick="document.getElementById('chatBox').innerHTML=''">🗑️ مسح</button>
+      </div>
+      <textarea id="chatInput" placeholder="اكتب سؤالك هنا..." style="margin-top:8px"></textarea>
+      <button class="btn" onclick="sendChat()">إرسال</button>
+    </div>
+  </section>
+
+  <!-- 3. الداتا -->
+  <section id="t-data" class="tab">
+    <div class="card">
+      <label>مولّد الداتا التلقائي (عبر Ollama)</label>
+      <div class="row">
+        <input id="genTopic" placeholder="موضوع المثال (مثلاً: برمجة بايثون)">
+        <button class="btn ok" style="margin:0" onclick="autoGen()">✨ ولّد وأضف</button>
+      </div>
+    </div>
+    <div class="card">
+      <label>إضافة مثال يدوياً</label>
+      <textarea id="exUser" placeholder="سؤال المستخدم..."></textarea>
+      <textarea id="exAsst" placeholder="إجابة النموذج..." style="margin-top:6px"></textarea>
+      <button class="btn" onclick="addExample()">حفظ المثال في الداتا</button>
+    </div>
+    <div class="card">
+      <input id="dsSearch" placeholder="بحث في الأمثلة..." oninput="renderDataset()">
       <div id="dsList"></div>
     </div>
   </section>
 
+  <!-- 4. التدريب (وضع معالج الهاتف) -->
   <section id="t-train" class="tab">
     <div class="card">
-      <label>النموذج (يدعم النماذج المتوسطة والعملاقة)</label>
-      <input id="mName" dir="ltr" value="Qwen/Qwen2.5-Coder-14B-Instruct">
-      <div class="chips">
-        <button class="chip" onclick="pickModel('Qwen/Qwen2.5-Coder-7B-Instruct','qwen')">Qwen 7B</button>
-        <button class="chip" onclick="pickModel('Qwen/Qwen2.5-Coder-14B-Instruct','qwen')">Qwen 14B</button>
-        <button class="chip" onclick="pickModel('Qwen/Qwen2.5-Coder-32B-Instruct','qwen')">Qwen 32B</button>
-        <button class="chip" onclick="pickModel('Qwen/Qwen2.5-72B-Instruct','qwen')">Qwen 72B</button>
+      <label>نماذج خفيفة لمعالج الهاتف (بدون كارت شاشة)</label>
+      <div class="row">
+        <button class="chip" onclick="pickModel('HuggingFaceTB/SmolLM2-135M-Instruct','default')">🪶 SmolLM2 135M</button>
+        <button class="chip" onclick="pickModel('Qwen/Qwen2.5-0.5B-Instruct','qwen')">⚡ Qwen 0.5B</button>
+        <button class="chip" onclick="pickModel('Qwen/Qwen2.5-1.5B-Instruct','qwen')">🔥 Qwen 1.5B</button>
+      </div>
+      <label>النموذج الأساسي</label>
+      <input id="trModel" value="HuggingFaceTB/SmolLM2-135M-Instruct">
+      <div class="row">
+        <div><label>Template</label><input id="trTpl" value="default"></div>
+        <div><label>Epochs</label><input id="trEpochs" value="1"></div>
       </div>
       <div class="row">
-        <div><label>القالب (Template)</label><input id="mTpl" dir="ltr" value="qwen"></div>
-        <div><label>اسم النسخة الموحّدة</label><input id="mOut" dir="ltr" value="my_14b_lora"></div>
+        <div><label>Learning Rate</label><input id="trLr" value="3e-4"></div>
+        <div><label>LoRA Rank</label><input id="trRank" value="8"></div>
       </div>
       <div class="row">
-        <div><label>الضغط (Quantization)</label>
-          <select id="mQuant"><option value="4" selected>4-bit (QLoRA)</option><option value="8">8-bit</option><option value="0">بدون ضغط</option></select>
-        </div>
-        <div><label>نوع الحساب</label>
-          <select id="mComp"><option value="fp16" selected>fp16 (مناسب لـ T4)</option><option value="bf16">bf16 (A100/RTX)</option></select>
-        </div>
+        <button class="btn ok" onclick="startTrain()">بدء التدريب على المعالج</button>
+        <button class="btn err" onclick="stopTrain()">إيقاف</button>
       </div>
-      <div class="row">
-        <div><label>عدد الدورات (Epochs)</label><input id="mEpochs" type="number" step="0.5" value="3"></div>
-        <div><label>طول النص (Cutoff)</label><input id="mCut" type="number" value="512"></div>
-      </div>
-      <div class="row">
-        <div><label>Batch Size</label><input id="mBatch" type="number" value="1"></div>
-        <div><label>Grad Accumulation</label><input id="mGrad" type="number" value="4"></div>
-      </div>
-      <div class="row">
-        <div><label>Learning Rate</label><input id="mLr" dir="ltr" value="0.0001"></div>
-        <div><label>LoRA Rank</label><input id="mRank" type="number" value="16"></div>
-      </div>
-      <button class="ok" onclick="startTrain()">ابدأ التدريب الفعلي</button>
-      <button class="err" onclick="stopTrain()">إيقاف التدريب وتفريغ الكارت</button>
     </div>
   </section>
 
+  <!-- 5. السجل والرسم البياني -->
   <section id="t-logs" class="tab">
     <div class="card">
-      <div class="row">
-        <div>آخر Loss: <strong id="lastLoss">—</strong></div>
-        <div>الحالة: <strong id="runState">—</strong></div>
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <b>منحنى نزول الخطأ (Live Loss)</b>
+        <button class="chip" onclick="loadLogs()">🔄 تحديث</button>
       </div>
-      <div class="row" style="margin-top:6px">
-        <button class="sec" onclick="pollLogs()">تحديث السجل</button>
-        <button onclick="downloadZip()">تنزيل النسخة (.zip)</button>
-      </div>
+      <svg id="lossSvg" viewBox="0 0 300 90" style="width:100%;height:95px;background:#070b16;border-radius:10px;margin-top:8px;border:1px solid var(--line)"></svg>
     </div>
-    <pre id="logs">لا توجد سجلات بعد...</pre>
+    <div class="card">
+      <b>سجل التدريب المباشر</b>
+      <pre id="logOut">لا توجد سجلات بعد...</pre>
+    </div>
   </section>
 </main>
 
 <nav>
-  <button class="active" onclick="go('t-conn',this)">الاتصال</button>
-  <button onclick="go('t-data',this)">الداتا</button>
-  <button onclick="go('t-train',this)">التدريب</button>
-  <button onclick="go('t-logs',this)">السجل</button>
+  <button class="active" onclick="openTab('conn',this)">الاتصال</button>
+  <button onclick="openTab('chat',this)">الدردشة</button>
+  <button onclick="openTab('data',this)">الداتا</button>
+  <button onclick="openTab('train',this)">التدريب</button>
+  <button onclick="openTab('logs',this)">السجل</button>
 </nav>
 
 <script>
-const $=id=>document.getElementById(id);
-let timer=null;
-$('srvUrl').value=localStorage.getItem('ls_url')||'';
-$('srvKey').value=localStorage.getItem('ls_key')||'';
+let allItems = [], attachedText = "";
+const $ = id => document.getElementById(id);
+const headers = () => ({'Content-Type':'application/json', 'X-Studio-Token': $('apiToken').value.trim()});
+const base = () => $('apiUrl').value.trim().replace(/\/$/,'');
 
-function toast(msg,ok=true){
-  const t=$('toast'); t.textContent=msg; t.style.display='block';
-  t.style.background=ok?'#065f46':'#7f1d1d';
-  clearTimeout(t._tm); t._tm=setTimeout(()=>t.style.display='none',3500);
+function openTab(name, btn){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+  $('t-'+name).classList.add('active'); btn.classList.add('active');
+  if(name==='data') loadDataset();
+  if(name==='logs') loadLogs();
 }
-function go(id,btn){
-  document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
-  document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));
-  $(id).classList.add('active'); btn.classList.add('active');
-  if(id==='t-data') loadDataset();
-  if(id==='t-logs') pollLogs();
+
+function loadProfiles(){
+  const list = JSON.parse(localStorage.getItem('ls_profiles') || '["http://127.0.0.1:8000"]');
+  $('profiles').innerHTML = list.map(u=>`<button class="chip" onclick="$('apiUrl').value='${u}';saveAndTest()">${u.replace('http://','').replace('https://','')}</button>`).join('');
 }
-function pickModel(m,tpl){$('mName').value=m;$('mTpl').value=tpl;}
-function baseUrl(){return $('srvUrl').value.trim().replace(/\/+$/,'');}
-function headers(json=false){
-  const h={}; const k=$('srvKey').value.trim();
-  if(k) h['X-API-Key']=k;
-  if(json) h['Content-Type']='application/json';
-  return h;
+function saveProfile(){
+  const u = base(); if(!u) return;
+  const list = Array.from(new Set([...JSON.parse(localStorage.getItem('ls_profiles')||'[]'), u]));
+  localStorage.setItem('ls_profiles', JSON.stringify(list)); loadProfiles();
 }
-async function api(path,opts={}){
-  const u=baseUrl(); if(!u) throw new Error('أدخل رابط السيرفر أولاً');
-  const res=await fetch(u+path,{...opts,headers:{...headers(!!opts.body),...(opts.headers||{})}});
-  const data=await res.json().catch(()=>({}));
-  if(!res.ok) throw new Error(data.detail||('HTTP '+res.status));
-  return data;
-}
-async function saveAndCheck(){
-  localStorage.setItem('ls_url',baseUrl());
-  localStorage.setItem('ls_key',$('srvKey').value.trim());
+
+async function saveAndTest(){
+  localStorage.setItem('ls_url', base());
+  localStorage.setItem('ls_tok', $('apiToken').value.trim());
   try{
-    const d=await api('/api/health');
-    const b=$('statusBadge');
-    b.textContent=d.running?'يدرّب الآن':'متصل';
-    b.className='badge '+(d.running?'run':'ok');
-    $('gpuName').textContent=d.gpu.name;
-    $('gpuMem').textContent=`${d.gpu.used_mib} / ${d.gpu.total_mib} MiB`;
-    const pct=d.gpu.total_mib?Math.min(100,Math.round(d.gpu.used_mib*100/d.gpu.total_mib)):0;
-    $('gpuBar').style.width=pct+'%';
-    $('dsCount').textContent=d.dataset_count;
-    $('dsCount2').textContent=d.dataset_count;
-    toast('تم الاتصال بالسيرفر بنجاح');
+    const r = await fetch(base()+'/api/status', {headers:headers()});
+    const d = await r.json();
+    $('statusBadge').textContent = 'متصل'; $('statusBadge').classList.add('on');
+    $('devName').textContent = d.device || 'Mobile CPU';
+    $('ramTxt').textContent = `${d.ram_used} / ${d.ram_total} MB`;
+    $('ramBar').style.width = d.ram_total ? Math.min(100, (d.ram_used/d.ram_total)*100)+'%' : '0%';
+    $('dsCount').textContent = d.dataset_count ?? 0;
   }catch(e){
-    $('statusBadge').textContent='فشل الاتصال';
-    $('statusBadge').className='badge';
-    toast(e.message,false);
+    $('statusBadge').textContent = 'غير متصل'; $('statusBadge').classList.remove('on');
   }
 }
+
 async function loadDataset(){
   try{
-    const d=await api('/api/dataset');
-    $('dsCount').textContent=d.count; $('dsCount2').textContent=d.count;
-    const box=$('dsList'); box.innerHTML='';
-    d.items.slice().reverse().forEach(it=>{
-      const div=document.createElement('div'); div.className='item';
-      const sm=document.createElement('small'); sm.textContent='#'+(it.id+1);
-      const p1=document.createElement('pre'); p1.textContent='س: '+it.user;
-      const p2=document.createElement('pre'); p2.textContent='ج: '+it.assistant;
-      const b=document.createElement('button'); b.className='err'; b.textContent='حذف';
-      b.style.padding='6px'; b.onclick=()=>delExample(it.id);
-      div.append(sm,p1,p2,b); box.appendChild(div);
-    });
-  }catch(e){toast(e.message,false);}
+    const r = await fetch(base()+'/api/dataset', {headers:headers()});
+    allItems = (await r.json()).items || [];
+    renderDataset();
+  }catch(e){}
+}
+function renderDataset(){
+  const q = $('dsSearch').value.trim().toLowerCase();
+  $('dsList').innerHTML = allItems.map((it,i)=>{
+    const u = it.conversations?.[0]?.value || '', a = it.conversations?.[1]?.value || '';
+    if(q && !u.toLowerCase().includes(q) && !a.toLowerCase().includes(q)) return '';
+    return `<div class="item"><b>س:</b> ${u}<br><b>ج:</b> ${a}<br><button class="chip" style="margin-top:6px;color:#ef4444" onclick="delEx(${i})">حذف</button></div>`;
+  }).join('');
 }
 async function addExample(){
-  const user=$('exUser').value.trim(), assistant=$('exAsst').value.trim();
-  if(!user||!assistant) return toast('اكتب السؤال والإجابة أولاً',false);
+  const user = $('exUser').value.trim(), assistant = $('exAsst').value.trim();
+  if(!user || !assistant) return;
+  await fetch(base()+'/api/dataset', {method:'POST', headers:headers(), body:JSON.stringify({user, assistant})});
+  $('exUser').value=''; $('exAsst').value=''; loadDataset(); saveAndTest();
+}
+async function delEx(i){
+  await fetch(base()+'/api/dataset/'+i, {method:'DELETE', headers:headers()});
+  loadDataset(); saveAndTest();
+}
+
+async function autoGen(){
+  const topic = $('genTopic').value.trim(); if(!topic) return;
+  $('genTopic').value = 'جاري التوليد...';
   try{
-    const d=await api('/api/dataset/add',{method:'POST',body:JSON.stringify({user,assistant})});
-    $('exUser').value=''; $('exAsst').value='';
-    toast('تم الحفظ — الإجمالي: '+d.count); loadDataset();
-  }catch(e){toast(e.message,false);}
+    const prompt = `اكتب سؤالاً واحداً وإجابة احترافية قصيرة بالعربية حول: ${topic}. افصل بينهما بـ ###`;
+    const r = await fetch(base()+'/api/chat', {method:'POST', headers:headers(), body:JSON.stringify({ollama_url:$('ollamaUrl').value, model:$('ollamaModel').value, prompt})});
+    const d = await r.json();
+    if(d.ok && d.reply.includes('###')){
+      const [u, a] = d.reply.split('###');
+      await fetch(base()+'/api/dataset', {method:'POST', headers:headers(), body:JSON.stringify({user:u.trim(), assistant:a.trim()})});
+      loadDataset(); saveAndTest();
+    }
+  }catch(e){}
+  $('genTopic').value = '';
 }
-async function delExample(id){
-  try{await api('/api/dataset/'+id,{method:'DELETE'}); toast('تم الحذف'); loadDataset();}
-  catch(e){toast(e.message,false);}
+
+function attachFile(ev){
+  const f = ev.target.files[0]; if(!f) return;
+  const rd = new FileReader();
+  rd.onload = () => { attachedText = `\n[ملف: ${f.name}]\n` + rd.result.slice(0,4000); alert('تم إرفاق: '+f.name); };
+  rd.readAsText(f);
 }
+function startVoice(){
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if(!SR) return alert('المتصفح لا يدعم الإدخال الصوتي');
+  const rec = new SR(); rec.lang = 'ar-EG';
+  rec.onresult = e => { $('chatInput').value += ' ' + e.results[0][0].transcript; };
+  rec.start();
+}
+async function sendChat(){
+  const txt = $('chatInput').value.trim(); if(!txt) return;
+  const full = txt + attachedText; attachedText = ''; $('chatInput').value = '';
+  $('chatBox').innerHTML += `<div class="msg u">${txt}</div>`;
+  const id = 'm'+Date.now();
+  $('chatBox').innerHTML += `<div id="${id}" class="msg a">جاري التفكير...</div>`;
+  $('chatBox').scrollTop = $('chatBox').scrollHeight;
+  try{
+    const r = await fetch(base()+'/api/chat', {method:'POST', headers:headers(), body:JSON.stringify({ollama_url:$('ollamaUrl').value, model:$('ollamaModel').value, prompt:full})});
+    const d = await r.json();
+    $(id).textContent = d.ok ? d.reply : ('خطأ: ' + d.error);
+  }catch(e){ $(id).textContent = 'تأكد من تشغيل السيرفر و Ollama'; }
+  $('chatBox').scrollTop = $('chatBox').scrollHeight;
+}
+
+function pickModel(m, tpl){ $('trModel').value = m; $('trTpl').value = tpl; }
+
 async function startTrain(){
+  await fetch(base()+'/api/train/start', {method:'POST', headers:headers(), body:JSON.stringify({
+    model:$('trModel').value, template:$('trTpl').value, epochs:+$('trEpochs').value, lr:$('trLr').value, lora_rank:+$('trRank').value
+  })});
+  alert('تم إرسال أمر التدريب على المعالج — تابع السجل');
+}
+async function stopTrain(){ await fetch(base()+'/api/train/stop', {method:'POST', headers:headers()}); }
+
+async function loadLogs(){
   try{
-    const body={
-      model_name:$('mName').value.trim(), template:$('mTpl').value.trim(),
-      output_name:$('mOut').value.trim(), quantization_bit:+$('mQuant').value,
-      compute_type:$('mComp').value, epochs:+$('mEpochs').value,
-      cutoff_len:+$('mCut').value, batch_size:+$('mBatch').value,
-      grad_accum:+$('mGrad').value, learning_rate:+$('mLr').value, lora_rank:+$('mRank').value
-    };
-    const d=await api('/api/train/start',{method:'POST',body:JSON.stringify(body)});
-    toast('بدأ التدريب (PID: '+d.pid+')');
-    go('t-logs',document.querySelectorAll('nav button')[3]);
-    clearInterval(timer); timer=setInterval(pollLogs,3000);
-  }catch(e){toast(e.message,false);}
+    const r = await fetch(base()+'/api/logs', {headers:headers()});
+    const d = await r.json();
+    $('logOut').textContent = d.logs || 'لا توجد سجلات بعد...';
+    const ls = d.losses || [];
+    if(ls.length > 1){
+      const max = Math.max(...ls), min = Math.min(...ls), rng = (max-min)||1;
+      const pts = ls.map((v,i)=>`${(i/(ls.length-1))*290+5},${80-((v-min)/rng)*70}`).join(' ');
+      $('lossSvg').innerHTML = `<polyline fill="none" stroke="#10b981" stroke-width="2.5" points="${pts}"/>`;
+    }
+  }catch(e){}
 }
-async function stopTrain(){
-  try{const d=await api('/api/train/stop',{method:'POST'}); toast(d.message||'تم الإيقاف'); pollLogs();}
-  catch(e){toast(e.message,false);}
-}
-async function pollLogs(){
-  try{
-    const d=await api('/api/train/logs?tail=120');
-    $('lastLoss').textContent=d.last_loss!==null?d.last_loss:'—';
-    $('runState').textContent=d.running?'شغّال الآن':(d.returncode===0?'اكتمل بنجاح':(d.returncode===null?'متوقف':'توقف برمز '+d.returncode));
-    const el=$('logs'); el.textContent=d.logs||'في انتظار المخرجات...'; el.scrollTop=el.scrollHeight;
-    if(!d.running){clearInterval(timer); timer=null;}
-  }catch(e){clearInterval(timer); toast(e.message,false);}
-}
-async function downloadZip(){
-  try{
-    const u=baseUrl(); if(!u) throw new Error('أدخل رابط السيرفر أولاً');
-    const name=encodeURIComponent($('mOut').value.trim()||'my_14b_lora');
-    const res=await fetch(`${u}/api/download?name=${name}`,{headers:headers(false)});
-    if(!res.ok) throw new Error('الملف غير جاهز بعد (HTTP '+res.status+')');
-    const blob=await res.blob();
-    const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=name+'.zip'; a.click();
-    toast('بدأ تنزيل الملف');
-  }catch(e){toast(e.message,false);}
-}
-if(baseUrl()) saveAndCheck();
+
+$('apiUrl').value = localStorage.getItem('ls_url') || 'http://127.0.0.1:8000';
+$('apiToken').value = localStorage.getItem('ls_tok') || '';
+loadProfiles(); saveAndTest();
 </script>
 </body>
 </html>
